@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>GoPilot · 19 路训练进展</title>
+<style>
+:root{--ink:#193831;--muted:#63766e;--paper:#f6f6f0;--panel:#fffefa;--line:#e0e6dd;--jade:#086a51;--mint:#e8f4ed;--rust:#ad482c;--red:#fff0e8;--blue:#406c9b;--ochre:#a16528}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1280px,95%);margin:auto}
+header{background:#143930;color:white}
+.row,.tools,.brand,.nav,.key,.trackLabels,.dialogButtons{display:flex;align-items:center;gap:9px}
+.row,.trackLabels{justify-content:space-between}
+header .row{min-height:70px}
+.brand{font-size:21px;font-weight:680;letter-spacing:-.5px}
+h1,h2,h3,p{margin:0}
+h1{font-size:16px;font-weight:510;color:#e0efe8;letter-spacing:.045em;border-left:1px solid #51786b;padding-left:16px;margin-left:8px}
+h2{font-size:17px;font-weight:635}
+h3{font-size:15px;font-weight:620}
+small,.small,footer{font-size:12px;color:var(--muted)}
+#match{font-size:13px;color:#c2e4d7}
+main{padding:17px 0 26px}
+section,.chart{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 18px;box-shadow:0 2px 4px #1a362a03;min-width:0}
+section+section,.learn{margin-top:15px}
+.sectionHead{margin-bottom:10px;flex-wrap:wrap}
+.note{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.7}
+#hint{color:#45665b}
+#origin{padding:10px 13px;margin-bottom:8px;background:#eef3ed;border-radius:9px;font-size:13px}
+#origin strong{color:var(--jade)}
+#changes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin-top:11px}
+#changes button{display:grid;gap:4px;text-align:left;white-space:normal;padding:9px 11px;border-color:var(--line);border-radius:9px}
+#changes button[aria-pressed=true]{border-color:#4c947f;background:#f2f8f2}
+#changes b{font-size:13px;font-weight:600}
+#changes .change{font-size:15px}
+#changes small{font-size:11px}
+#evidence{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.3fr);gap:17px}
+#evidence>div{min-width:0}
+#facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px;margin-top:14px}
+#facts div{padding:6px 8px;border-left:2px solid #cadfd3}
+#facts strong{display:block;font-size:17px;font-weight:610}
+#facts small{display:block}
+#evidence th,#evidence td{padding-inline:8px}
+#evidence td{font-weight:540}
+#evidence .note{line-height:1.6}
+#valTitle{margin-bottom:8px}
+button,select{background:var(--panel);color:inherit;cursor:pointer;border:1px solid #c7d6cc;border-radius:7px;padding:6px 10px;font:inherit;font-size:13px;white-space:nowrap}
+select{max-width:230px;text-overflow:ellipsis}
+button:enabled:hover,select:hover{border-color:#70a795;background:var(--mint)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #26977b;outline-offset:2px}
+button:disabled{opacity:.46;cursor:default}
+.pos{color:var(--jade)}
+.neg{color:var(--rust)}
+.scroll{overflow:auto}
+table{width:100%;text-align:right;font-size:13px;border-collapse:collapse;white-space:nowrap}
+th,td{padding:9px 12px}
+th{font-size:12px;color:var(--muted);font-weight:450}
+td{border-top:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:8px}
+th:last-child,td:last-child{padding-right:8px}
+tbody tr.active{background:#eff7f0}
+tbody tr.active td:first-child{box-shadow:inset 3px 0 #268065}
+td b{font-weight:610}
+#versions button,.link{cursor:pointer;background:none;border:0;padding:0;font-weight:600;color:var(--jade)}
+#versions button:hover,.link:hover{text-decoration:underline;text-underline-offset:3px}
+.version{display:flex;align-items:center;gap:8px}
+.stage{background:#f2eee3;color:#805821;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:500}
+.stage.baseline{background:#ecf0ed;color:#64736d}
+.stage.imitation{background:#e7f0f9;color:var(--blue)}
+.stage.rl{background:var(--mint);color:var(--jade)}
+#versions .sub{font-size:11px;margin-top:4px;display:block;color:var(--muted)}
+.rateCell{min-width:174px;text-align:left}
+.rateCell .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rateCell .bar{position:relative;background:#e2e8e0;height:7px;border-radius:6px;margin-top:6px}
+.bar i{display:block;background:#279073;height:100%;border-radius:6px}
+.bar:before,.bar:after{content:'';position:absolute;height:13px;width:1.5px;top:-3px}
+.bar:before{left:30%;background:var(--ochre)}
+.bar:after{left:50%;background:var(--blue)}
+.key{font-size:12px;color:var(--muted);gap:7px}
+.key i{width:2px;height:12px;background:var(--ochre);display:inline-block}
+.key i:nth-of-type(2){background:var(--blue);margin-left:7px}
+#versions td:last-child{font-size:12px;font-weight:530}
+#versions tr:hover{background:#f5f6f1}
+#paired{padding-bottom:13px}
+.nav{font-size:12px;color:var(--muted);gap:7px}
+.nav label{display:flex;align-items:center;gap:7px}
+#swap{font-size:16px;line-height:20px;padding:4px 9px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.kpi{background:#f2f5f0;border-radius:10px;padding:12px 15px;min-width:0}
+.kpi:first-child{background:var(--mint)}
+.kpi strong{display:block;font-size:22px;font-weight:610;letter-spacing:-.45px;line-height:1.65}
+.kpi small{display:block}
+#contrast{font-size:13px;margin:7px 0}
+#pairedScroll{max-height:340px}
+thead{position:sticky;top:0;z-index:1;background:var(--panel)}
+#pairs tr.hasTrace{cursor:pointer}
+#pairs tr.hasTrace:hover{background:#f2f6f0}
+.stone{display:inline-block;width:13px;height:13px;vertical-align:-2px;background:radial-gradient(circle at 29% 24%,#696d68,#151917 75%);border:1px solid #19201d;border-radius:50%;margin-right:6px;box-shadow:0 1px 1px #14140922}
+.stone.white{border-color:#b4bdb5;background:radial-gradient(circle at 31% 25%,#fff,#efefea 75%)}
+.pill{display:inline-block;font-size:11px;font-weight:540;padding:1px 6px;border-radius:5px;background:#edf0ea}
+.pill.pos{background:var(--mint)}
+.pill.neg{background:var(--red)}
+.change{font-weight:615}
+#noPairs{text-align:center;padding:17px;color:var(--muted)}
+.learn{padding:0 1px}
+.learn h2{margin-right:6px}
+.switch{background:#e7ece5;padding:3px;border-radius:9px;display:flex;gap:1px}
+.switch button{background:transparent;border:0;color:var(--muted);font-size:12px;padding:5px 10px}
+.switch button[aria-pressed=true]{background:var(--panel);color:var(--jade);font-weight:540;box-shadow:0 1px 2px #192c2420}
+.chartgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.chart .row{flex-wrap:wrap}
+.chart strong{font-weight:620;font-size:16px}
+.chart .desc{font-size:12px;color:var(--muted);margin:5px 0}
+.chart canvas{display:block;width:100%;height:172px}
+.plot{position:relative}
+.tip{position:absolute;top:9px;padding:6px 9px;background:#183932;color:white;border-radius:6px;pointer-events:none;font-size:12px;white-space:pre}
+#imValue{color:var(--blue)}
+#rlValue{color:var(--jade)}
+footer{line-height:1.8;padding:13px 2px 0}
+dialog{width:min(1120px,97vw);max-width:97vw;max-height:96vh;background:var(--panel);color:var(--ink);border:0;border-radius:15px;padding:17px 19px}
+dialog::backdrop{background:#102c26b5}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.boardTitle{margin:6px auto 9px}
+.boardTitle span{white-space:nowrap;font-weight:600}
+.board canvas{aspect-ratio:1;width:min(100%,61vh);display:block;margin:auto;border-radius:8px;background:#e3be85}
+.board small{display:block;margin-top:6px;text-align:center;min-height:19px}
+#seek{width:100%;accent-color:var(--jade);cursor:pointer;margin:12px 0}
+.dialogButtons{justify-content:center;flex-wrap:wrap}
+#auto{background:var(--jade);color:white}
+#frameLabel{min-width:88px;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:970px){
+ section,.chart{padding:13px 14px}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .nav{flex-wrap:wrap}
+ #match{font-size:12px}
+ .chartgrid{gap:10px}
+ #evidence{grid-template-columns:1fr}
+ #facts{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:725px){
+ .wrap{width:94%}
+ header .row{min-height:59px}
+ #match{display:none}
+ h1{font-size:14px;margin-left:4px;padding-left:12px}
+ main{padding-top:11px}
+ .brand{font-size:18px}
+ .chartgrid{grid-template-columns:1fr}
+ #facts{grid-template-columns:repeat(2,1fr)}
+ #facts strong{font-size:15px}
+ #changes{grid-template-columns:1fr 1fr}
+ .kpi{padding:10px}
+ .kpi strong{font-size:18px}
+ .kpis{gap:7px}
+ .nav{display:grid;grid-template-columns:1fr auto 1fr;width:100%;gap:5px}
+ .nav label{display:block;min-width:0}
+ .nav select{width:100%;display:block;max-width:none}
+ .nav button{align-self:end}
+ .boards{grid-template-columns:1fr}
+ .board canvas{width:min(100%,52vh)}
+ .dialogButtons{gap:4px}
+ .dialogButtons button{font-size:12px;padding:5px 8px}
+ .stage{font-size:11px}
+ dialog{padding:10px}
+}
+@media print{
+ header{background:transparent;color:var(--ink)}
+ h1,#match{color:var(--ink)}
+ .scroll,#pairedScroll{overflow:visible;max-height:none}
+ section,.chart{box-shadow:none}
+}
+#targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;margin-bottom:13px}
+#targets:empty{display:none}
+#targets button{background:var(--panel);border:1px solid var(--line);border-radius:13px;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 17px;color:var(--ink)}
+#targets button[aria-pressed=true]{background:var(--mint);border-color:var(--jade);box-shadow:inset 0 0 0 1px var(--jade)}
+#targets strong{font-size:21px;font-weight:640}
+#targets b{display:block;font-size:15px;margin-bottom:2px}
+#targets button:hover{border-color:var(--jade)}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+ <div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#e0bf86"/><path d="M3 11h26M3 21h26M11 3v26M21 3v26" stroke="#8a6b41"/><circle cx="11" cy="11" r="6.4" fill="#1e2b28"/><circle cx="21" cy="21" r="6.4" fill="#fffefa"/></svg>GoPilot<h1>19 路训练进展</h1></div>
+ <div id="match"></div>
+</div></header>
+<main class="wrap">
+ <nav id="targets" aria-label="切换对手查看成绩与棋谱"></nav>
+ <section>
+  <div class="row sectionHead"><div class="tools"><h2>阶段评测</h2><small id="hint"></small></div><div class="key"><i></i>阶段目标 30%<i></i>进阶目标 50%</div></div>
+  <div id="origin"><strong>迁移起点</strong>　新版以 Leela Zero #116 的策略与价值输出为起点。#116 网络和 GoPilot 旧版特征提取网络均冻结。后续蒸馏和自弈只更新适配器，调整落子、停一手与局面估值。</div>
+  <div class="scroll"><table>
+   <thead><tr><th>阶段与权重</th><th class="rateCell">总胜率 · 胜场 / 局数</th><th>执黑胜场</th><th>执白胜场</th><th>平均净胜目</th><th>我方每手</th><th>对手每手</th><th>我方决策方式</th><th>样本表现</th></tr></thead>
+   <tbody id="versions"></tbody>
+  </table></div>
+  <div id="changes" aria-label="相邻阶段配对变化"></div>
+  <p class="note" id="protocol"></p>
+ </section>
+ <section id="paired">
+  <div class="row sectionHead">
+   <h2>同开局、同执子对比</h2>
+   <div class="nav">
+    <label>参照<select id="from" aria-label="参照阶段"></select></label>
+    <button id="swap" title="交换阶段" aria-label="交换阶段">⇄</button>
+    <label>对比<select id="to" aria-label="对比阶段"></select></label>
+   </div>
+  </div>
+  <div class="kpis" id="kpis">
+   <div class="kpi"><small>胜率变化</small><strong id="deltaWin"></strong><small id="rateDetail"></small></div>
+   <div class="kpi"><small>平均净胜目变化</small><strong id="deltaScore"></strong><small id="scoreDetail"></small></div>
+   <div class="kpi"><small>我方每手用时变化</small><strong id="deltaTime"></strong><small id="timeDetail"></small></div>
+   <div class="kpi"><small>同局胜负变化</small><strong id="deltaGames"></strong><small id="gameDetail"></small></div>
+  </div>
+  <p id="contrast"></p>
+  <div id="pairedScroll" class="scroll">
+   <table><thead><tr><th>开局组</th><th>起手坐标</th><th>执子</th><th>参照净胜目</th><th>对比净胜目</th><th>分差变化</th><th>参照每手</th><th>对比每手</th><th>复盘</th></tr></thead><tbody id="pairs"></tbody></table>
+  </div>
+  <div id="noPairs" hidden>两组选手没有可对照的共同开局和执子记录。</div>
+  <p class="note" id="pairedNote"></p>
+ </section>
+ <section id="opening">
+  <div class="row sectionHead"><h2>开局与大块棋损失</h2><small>赛后复盘 · 仅使用已落棋子</small></div>
+  <div class="scroll"><table>
+    <thead><tr><th>阶段</th><th>前 30 手紧贴己方</th><th>邻接手数 / 自选落子</th><th>第 30 手我方估计领先</th><th>曾一手被提 ≥ 10 子</th></tr></thead>
+    <tbody id="diagnosis"></tbody>
+  </table></div>
+  <p class="note">邻接指落子与己方棋子上下左右相连，排除预设开局与停一手。低邻接率本身不代表好棋。KataGo B18 对第 30 手的盘面单次估值，正值表示领先，未参与训练或实战选点。最后一列按整局统计。</p>
+ </section>
+ <section id="evidence">
+  <div>
+   <div class="row"><h2>本地训练规模</h2><small id="device"></small></div>
+   <div id="facts"></div>
+   <p class="note" id="rlNote"></p>
+  </div>
+  <div>
+   <div class="row" id="valTitle"><h2>教师验证集</h2><small>KataGo B10 · 按整局留出</small></div>
+   <div class="scroll"><table>
+    <thead><tr><th>模型阶段</th><th>优化步数</th><th>策略交叉熵 ↓</th><th>价值均方误差 ↓</th><th>首选落点一致率 ↑</th></tr></thead>
+    <tbody id="validation"></tbody>
+   </table></div>
+   <p class="note">一致率比较模型与教师概率最高的着法。交叉熵和均方误差越低、首选落点一致率越高，说明模型与教师越接近。对战胜率见上方阶段评测。</p>
+  </div>
+ </section>
+ <div class="learn">
+  <div class="row sectionHead">
+   <div class="tools"><h2>训练曲线</h2><small id="updates"></small></div>
+   <div class="switch" id="metrics"><button data-field="loss" aria-pressed="true">总损失</button><button data-field="policy" aria-pressed="false">策略损失</button><button data-field="value" aria-pressed="false">价值损失</button></div>
+  </div>
+  <div class="chartgrid">
+   <article class="chart">
+    <div class="row"><h3>教师蒸馏 · KataGo B10</h3><strong id="imValue"></strong></div>
+    <div class="desc" id="imDesc"></div>
+    <div class="plot"><canvas id="imPlot"></canvas><span class="tip" hidden></span></div>
+   </article>
+   <article class="chart">
+    <div class="row"><h3>强化学习 · 自我对弈</h3><strong id="rlValue"></strong></div>
+    <div class="desc" id="rlDesc"></div>
+    <div class="plot"><canvas id="rlPlot"></canvas><span class="tip" hidden></span></div>
+   </article>
+  </div>
+  <footer>横轴为新模型累计优化步数，纵轴为所选损失。每个阶段独立定标，右上角列出该阶段首末两次记录值。教师蒸馏与自弈强化的训练目标和样本来源不同，请分别观察各自的变化。蒸馏拟合 KataGo B10 的策略与估值。自弈阶段以终局胜负为反馈，采用 PPO 更新适配器。</footer>
+ </div>
+</main>
+<dialog id="viewer">
+ <div class="row sectionHead"><h2 id="replayTitle"></h2><button id="close">关闭</button></div>
+ <div class="boards">
+  <div class="board">
+   <div class="row boardTitle"><h3 id="leftName"></h3><span id="leftScore"></span></div>
+   <canvas width="1200" height="1200" id="leftBoard"></canvas><small id="leftStatus"></small>
+  </div>
+  <div class="board">
+   <div class="row boardTitle"><h3 id="rightName"></h3><span id="rightScore"></span></div>
+   <canvas width="1200" height="1200" id="rightBoard"></canvas><small id="rightStatus"></small>
+  </div>
+ </div>
+ <input id="seek" min="0" value="0" max="0" type="range" aria-label="同步复盘手数">
+ <div class="dialogButtons"><button id="first">开局</button><button id="prev">上一手</button><button id="auto">回放</button><span id="frameLabel"></span><button id="next">下一手</button><button id="last">终局</button></div>
+ <div class="note">红圈标记上一手，绿圈标记下一手。按左右方向键可逐手查看。先结束的对局会停在终局。</div>
+</dialog>
+<script id="study" type="application/json">__STUDY_DATA__</script>
+<script>
+'use strict';
+const {groups:allGroups,curves,training={}}=JSON.parse(document.getElementById('study').textContent);
+const $=id=>document.getElementById(id),put=(id,s)=>{$(id).textContent=s};
+const role=name=>({baseline:'旧版',transfer:'迁移起点',imitation:'教师蒸馏',rl:'自弈强化'})[name]||'阶段评测';
+const num=(v,d=1,u='')=>Number.isFinite(v)?v.toFixed(d)+u:'—';
+const pct=v=>num(v*100,1,'%'),signed=(v,u='')=>(v>.049?'+':'')+num(Math.abs(v)<.05?0:v,1,u);
+const tone=v=>v>.049?'pos':v<-.049?'neg':'';
+const ms=v=>num(v,1,' ms'),thousands=n=>n.toLocaleString('zh-CN');
+const total=(items,key)=>items.reduce((sum,x)=>sum+Number(x[key]),0);
+const avg=(items,key)=>items.length?total(items,key)/items.length:NaN;
+const record=games=>games.length?total(games,'win')+' / '+games.length:'—';
+const color=n=>n===1?'黑':'白';
+const result=g=>g.win?'胜':g.margin<0?'负':'和';
+let groups=[],names=[];
+function selectEngine(key){
+ groups=allGroups.filter(g=>g.model===key);
+ names=groups.map(g=>g.label+(groups.filter(v=>v.label===g.label).length>1?' · '+g.name:'')+(g.split==='dev'?'（开发集）':''));
+ for(const id of ['changes','diagnosis','validation'])$(id).replaceChildren();
+ for(const b of $('targets').children)b.setAttribute('aria-pressed',String(b.dataset.model===key));
+ versions();trainingEvidence();
+}
+function mount(){
+ const engines=[...new Set(allGroups.map(g=>g.model))];
+ if(engines.length>1)for(const key of engines){
+   const subset=allGroups.filter(g=>g.model===key);
+   const g=subset.findLast(v=>v.role==='rl')||subset.at(-1);
+   const b=node('button'),info=node('div');
+   info.append(node('b',g.opponent),node('small',role(g.role)+'　'+record(g.games)+' 胜　·　'+g.visits+' 次访问 / 手'));
+   b.append(info,node('strong',pct(avg(g.games,'win'))));
+   b.dataset.model=key;b.onclick=()=>selectEngine(key);$('targets').append(b);
+ }
+ selectEngine(engines[0]);charts();
+}
+function node(tag,text='',cls=''){const n=document.createElement(tag);n.textContent=text;n.className=cls;return n}
+function cell(row,text='',cls=''){const td=row.insertCell();td.textContent=text;td.className=cls;return td}
+function delta(id,v,u,reverse=false){
+ const target=$(id);target.textContent=signed(v,u);target.className=tone(reverse?-v:v);
+}
+function allTimes(group,key){
+ if(Number.isFinite(group[key]))return group[key];
+ return avg(group.games.filter(g=>Number.isFinite(g[key])),key);
+}
+function inference(g){
+ const dev=(g.device||'cpu').toUpperCase();
+ if(g.role==='baseline')return dev+' · '+(g.sims??'—')+' 次模拟';
+ if(g.sims===1)return dev+' · 单次前向';
+ if(g.sims>1)return dev+' · 最多 '+(g.sims-1)+' 个候选重排';
+ return dev;
+}
+function trainingEvidence(){
+ groups.forEach((g,i)=>{
+  const d=g.diagnosis,r=$('diagnosis').insertRow();
+  cell(r,names[i]);
+  cell(r,d.sample?num(100*d.adjacent/d.sample,1,'%'):'—');
+  cell(r,d.adjacent+' / '+d.sample);
+  cell(r,d.review_n===g.games.length?signed(d.lead30,' 目'):'—');
+  cell(r,d.loss_games+' / '+g.games.length+' 局');
+ });
+ const t=training;
+ $('evidence').hidden=!Object.keys(t).length;
+ if($('evidence').hidden)return;
+ const integer=v=>Number.isFinite(v)?thousands(v):'—';
+ const positions=(n,games)=>integer(n)+' 个局面'+(Number.isFinite(games)?' · '+integer(games)+' 局':'');
+ put('device',t.device?'训练设备 '+t.device.toUpperCase():'');
+ const facts=[
+  ['蒸馏训练集',positions(t.train_n,t.train_games)],
+  ['教师验证集',positions(t.val_n,t.val_games)],
+  ['适配器可训练参数',integer(t.trainable)],
+  ['新模型累计优化步数',integer(t.updates)],
+  ['自弈轮数与生成局数',integer(t.rounds)+' 轮 · '+integer(t.games)+' 局'],
+  ['参与强化学习的局面',integer(t.rl_positions)]
+ ];
+ $('facts').replaceChildren(...facts.map(([key,v])=>{
+  const div=node('div');div.append(node('small',key),node('strong',v));return div;
+ }));
+ put('rlNote','只使用正常终局的自弈数据更新参数。'+(t.truncated?'已剔除 '+integer(t.truncated)+' 局到达手数上限的记录。':''));
+ const rows=[['transfer','迁移起点',0],['imitation','教师蒸馏',t.imitation_updates],['selfplay','自弈强化',t.rounds?t.updates:null]];
+ for(const [key,label,steps] of rows){
+  const r=t.validation?.[key]||{},tr=$('validation').insertRow();
+  cell(tr,label);cell(tr,integer(steps));cell(tr,num(r.ce,4));cell(tr,num(r.value_mse,4));
+  cell(tr,Number.isFinite(r.top1)?num(r.top1*100,2,'%'):'—');
+ }
+}
+function stageChanges(){
+ const main=key=>groups.findLastIndex(g=>g.role===key&&g.split!=='dev');
+ const links=[
+  ['baseline','transfer','旧版 → 迁移起点'],
+  ['transfer','imitation','教师蒸馏增量'],
+  ['imitation','rl','自弈强化增量'],
+  ['transfer','rl','迁移后训练合计']
+ ];
+ for(const [left,right,title] of links){
+  const a=main(left),b=main(right);
+  if(a<0||b<0)continue;
+  const pairs=matched(groups[a],groups[b]);
+  if(!pairs.length)continue;
+  const n=pairs.length;
+  const rate=100*pairs.reduce((s,[x,y])=>s+Number(y.win)-Number(x.win),0)/n;
+  const change=pairs.reduce((s,[x,y])=>s+y.margin-x.margin,0)/n;
+  const button=node('button'),head=node('div','','row'),body=node('div','','row');
+  head.append(node('b',title),node('small',n+' 局'));
+  body.append(node('span',signed(rate,' 个百分点'),'change '+tone(rate)),node('span',signed(change,' 目'),'change '+tone(change)));
+  button.dataset.before=a;button.dataset.after=b;
+  button.title=names[a]+' → '+names[b]+' · 选择此配对';
+  button.append(head,body,node('small','胜率变化　·　平均净胜目变化'));
+  button.onclick=()=>{$('from').value=String(a);$('to').value=String(b);updateCompare()};
+  $('changes').append(button);
+ }
+ $('changes').hidden=!$('changes').children.length;
+}
+function versions(){
+ const first=groups[0],fixed=groups.every(g=>g.opponent===first.opponent&&g.visits===first.visits);
+ const label=fixed?first.opponent+' · '+(first.visits!=null?first.visits+' 次访问 / 手':first.budget):'多组对手参数';
+ document.title='GoPilot · 19 路训练进展 · '+first.opponent;
+ put('match','对手　'+label);
+ put('hint','每阶段全部已完成对局');
+ const inferenceNote=groups.some(g=>g.role!=='baseline'&&g.sims===1)?'新版 sims = 1 时仅在 CPU 上做一次前向推理，直接选择最高概率合法着法，不做树搜索。':'';
+ const baselineNote=groups.some(g=>g.role==='baseline')?'旧版与迁移起点的差异包含预训练权重、网络结构和决策方式的变化。':'';
+ put('protocol',(fixed?'固定对手 '+label+'。':'仅配对相同对手设置的记录。')+'同开局换色，未统一每手限时。'+inferenceNote+baselineNote+'用迁移起点评估后续训练带来的变化。净胜目以 GoPilot 为准，负值表示落后。每组只测 10 个换色开局，胜率只代表本批样本。采用盘面面积计分，贴 7.5 目，未自动移除死子。');
+ stageChanges();
+ const entries=groups.map((g,i)=>{
+  const tr=node('tr'),button=node('button',names[i]);
+  button.title='选为对比阶段';
+  button.onclick=()=>{$('to').value=String(i);updateCompare('to')};
+  const games=g.games,rate=avg(games,'win'),n=games.length;
+  const title=cell(tr),version=node('div','','version');version.append(node('span',role(g.role),'stage '+g.role),button);
+  title.append(version,node('span',g.checkpoint+(g.planned_pairs&&g.planned_pairs*2!==n?' · 已完成 '+n+' / '+g.planned_pairs*2+' 局':''),'sub'));
+  const rateCell=cell(tr,'','rateCell'),top=node('div','','top'),bar=node('div','','bar'),fill=node('i');
+  top.append(node('b',pct(rate)),node('small',record(games)));fill.style.width=rate*100+'%';bar.append(fill);rateCell.append(top,bar);
+  for(const side of [1,-1])cell(tr,record(games.filter(e=>e.side===side)));
+  const margin=avg(games,'margin');
+  cell(tr,signed(margin),tone(margin));
+  cell(tr,ms(allTimes(g,'our_ms')));cell(tr,ms(allTimes(g,'their_ms')));cell(tr,inference(g));
+  cell(tr,rate>=.5?'达到 50%':rate>=.3?'达到 30%':'低于 30%',rate>=.3?'pos':'small');
+  return tr;
+ });
+ $('versions').replaceChildren(...entries);
+ for(const id of ['from','to']){
+  $(id).replaceChildren(...names.map((label,i)=>new Option(label,i)));
+  $(id).onchange=()=>updateCompare(id);$(id).disabled=groups.length<2;
+ }
+ $('swap').disabled=groups.length<2;$('swap').onclick=()=>{
+  const old=$('from').value;$('from').value=$('to').value;$('to').value=old;updateCompare();
+ };
+ $('from').value=String(Math.max(0,groups.findIndex(g=>g.role==='imitation'&&g.split!=='dev')));
+ const last=groups.findLastIndex(g=>g.role==='rl'&&g.split!=='dev');
+ $('to').value=String(last>0?last:groups.length-1);
+ updateCompare();
+}
+function openingOf(game){
+ if(Array.isArray(game.opening))return game.opening.join(' ')||'空盘';
+ return game.pair==null?'无记录':'按编号匹配';
+}
+function matched(a,b){
+ if(a.split!==b.split||a.opponent!==b.opponent||a.visits!==b.visits||a.size!==b.size||a.komi!==b.komi)return [];
+ if(a.opponent_hash&&b.opponent_hash&&a.opponent_hash!==b.opponent_hash)return [];
+ const available=b.games.slice(),pairs=[];
+ for(const x of a.games){
+  const i=available.findIndex(y=>{
+   if(y.side!==x.side)return false;
+   if(Array.isArray(x.opening)&&Array.isArray(y.opening))return JSON.stringify(x.opening)===JSON.stringify(y.opening);
+   return x.pair!=null&&y.pair===x.pair;
+  });
+  if(i>=0)pairs.push([x,available.splice(i,1)[0]]);
+ }
+ return pairs;
+}
+let selectedPair=null,clock=null,field='loss';
+function updateCompare(changed){
+ let a=Number($('from').value),b=Number($('to').value);
+ if(a===b&&groups.length>1){
+  if(changed==='from'){b=a===groups.length-1?0:groups.length-1;$('to').value=String(b)}
+  else{a=b===0?groups.length-1:0;$('from').value=String(a)}
+ }
+ Array.from($('versions').children).forEach((row,i)=>row.classList.toggle('active',i===b));
+ for(const btn of $('changes').children)btn.setAttribute('aria-pressed',String(+btn.dataset.before===a&&+btn.dataset.after===b));
+ const pairs=a===b?[]:matched(groups[a],groups[b]);
+ const n=pairs.length;
+ for(const id of ['kpis','pairedScroll','contrast','pairedNote'])$(id).hidden=!n;
+ $('noPairs').hidden=!!n;
+ if(!n){
+  put('noPairs',a===b?'加入第二份评测记录后可进行配对比较。':'两组没有满足相同开局、执子、数据集与对手设置的共同对局。');
+  return;
+ }
+ const left=pairs.map(p=>p[0]),right=pairs.map(p=>p[1]);
+ const before=avg(left,'win'),after=avg(right,'win'),oldMargin=avg(left,'margin'),newMargin=avg(right,'margin');
+ const oldTime=avg(left,'our_ms'),newTime=avg(right,'our_ms');
+ delta('deltaWin',(after-before)*100,' 个百分点');
+ put('rateDetail',pct(before)+' → '+pct(after));
+ delta('deltaScore',newMargin-oldMargin,' 目');
+ put('scoreDetail',signed(oldMargin)+' → '+signed(newMargin)+' 目');
+ delta('deltaTime',newTime-oldTime,' ms',true);
+ put('timeDetail',ms(oldTime)+' → '+ms(newTime));
+ const gains=pairs.filter(([x,y])=>!x.win&&y.win).length,losses=pairs.filter(([x,y])=>x.win&&!y.win).length;
+ put('deltaGames',gains+' 转胜 · '+losses+' 转负');
+ put('gameDetail','胜场 '+record(left)+' → '+record(right));
+ const missing=groups[a].games.length+groups[b].games.length-2*n;
+ const fallback=pairs.some(([x,y])=>!Array.isArray(x.opening)||!Array.isArray(y.opening));
+ const caps=pairs.filter(([x,y])=>x.finish==='limit'||y.finish==='limit').length;
+ put('contrast','已配对 '+n+' 局，执黑 '+left.filter(e=>e.side===1).length+' 局，执白 '+left.filter(e=>e.side===-1).length+' 局。'+(missing?'另有 '+missing+' 条记录未配对，未计入变化。':'')+(caps?'其中 '+caps+' 组至少一局达到手数上限。':''));
+ put('pairedNote','变化按对比阶段减参照阶段计算，用时取配对各局每手平均值的算术平均。'+(fallback?'部分记录缺少起手序列，按相同开局编号和执子匹配。':'只匹配起手坐标顺序与执子均相同的对局。')+(groups[a].seed!==groups[b].seed?'两组使用了不同的随机种子。':''));
+ const rows=pairs.map(([x,y])=>{
+  const row=node('tr');
+  const rank=x.pair===y.pair?String(x.pair??'—'):(x.pair??'—')+' / '+(y.pair??'—');
+  cell(row,rank);cell(row,openingOf(x));
+  cell(row).append(node('i','','stone'+(x.side===-1?' white':'')),document.createTextNode(color(x.side)));
+  for(const e of [x,y]){
+   const td=cell(row);td.append(node('span',result(e),'pill '+tone(e.margin)),document.createTextNode('　'+signed(e.margin)));
+   td.title='第 '+e.episode+' 局 · '+e.steps+' 手 · '+num(e.seconds,2,' s')+(e.finish==='limit'?' · 手数上限':'');
+  }
+  const d=y.margin-x.margin;
+  cell(row,signed(d),'change '+tone(d));cell(row,ms(x.our_ms));cell(row,ms(y.our_ms));
+  if(x.frames.length&&y.frames.length){
+   row.className='hasTrace';const button=node('button','同步复盘','link');
+   row.onclick=()=>openPair(x,y,a,b);cell(row).append(button);
+  }else cell(row,'无完整棋谱','small');
+  return row;
+ });
+ $('pairs').replaceChildren(...rows);$('pairedScroll').scrollTop=0;
+}
+function plot(stage,prefix,stroke){
+ const raw=curves[stage],points=raw.filter(p=>Number.isFinite(p[field]));
+ const c=$(prefix+'Plot'),w=c.clientWidth,h=c.clientHeight,d=Math.min(2,window.devicePixelRatio||1);
+ c.width=w*d;c.height=h*d;
+ const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+ const tip=c.nextElementSibling;tip.hidden=true;
+ g.font='11px -apple-system,sans-serif';g.fillStyle='#61756d';g.textAlign='center';
+ c.onpointermove=null;
+ put(prefix+'Desc',raw.length?thousands(raw.at(-1).positions)+' 个阶段样本 · '+thousands(raw.length)+' 次记录':'当前阶段无记录');
+ put(prefix+'Value',points.length?num(points[0][field],4)+' → '+num(points.at(-1)[field],4):'—');
+ if(!points.length){g.fillText('没有对应的损失记录',w/2,h/2);return}
+ let low=Infinity,high=-Infinity;
+ for(const e of points){low=Math.min(low,e[field]);high=Math.max(high,e[field])}
+ const pad=high>low?(high-low)*.08:Math.max(.01,Math.abs(high)*.1);
+ low=low>=0?Math.max(0,low-pad):low-pad;high+=pad;
+ const start=points[0].updates,end=points.at(-1).updates;
+ const x=u=>46+(w-60)*(u-start)/Math.max(1,end-start),y=v=>12+(h-39)*(high-v)/(high-low);
+ g.textAlign='right';
+ for(let i=0;i<=4;i++){
+  const v=low+(high-low)*i/4;
+  g.fillText(num(v,high-low<.1?3:2),40,y(v)+3);
+  g.strokeStyle='#e1e7df';g.beginPath();g.moveTo(46,y(v));g.lineTo(w-14,y(v));g.stroke();
+ }
+ const ticks=Math.min(points.length,w>420?6:4,Math.max(1,end-start+1));
+ for(let i=0;i<ticks;i++){
+  const u=Math.round(start+(end-start)*i/Math.max(1,ticks-1));
+  g.textAlign=i===0?'left':i===ticks-1?'right':'center';g.fillText('#'+u,x(u),h-6);
+ }
+ g.lineJoin='round';g.strokeStyle=g.fillStyle=stroke;g.lineWidth=1.8;
+ g.beginPath();for(const e of points)g.lineTo(x(e.updates),y(e[field]));g.stroke();
+ g.beginPath();g.arc(x(end),y(points.at(-1)[field]),3,0,Math.PI*2);g.fill();
+ c.onpointermove=e=>{
+  let item=points[0],dist=Infinity;
+  for(const p of points){
+   const dx=Math.abs(x(p.updates)-e.offsetX);
+   if(dx<dist){dist=dx;item=p}
+  }
+  tip.textContent='第 '+thousands(item.updates)+' 步 · '+num(item[field],5)+'\n'+thousands(item.positions)+' 个阶段样本';
+  tip.hidden=false;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(item.updates)+7))+'px';
+ };
+ c.onpointerleave=()=>tip.hidden=true;
+}
+function charts(){
+ const latest=Math.max(curves.imitation.at(-1)?.updates??0,curves.selfplay.at(-1)?.updates??0);
+ put('updates','累计优化 '+thousands(latest)+' 步');
+ plot('imitation','im','#406c9b');plot('selfplay','rl','#0b765b');
+}
+for(const b of $('metrics').children)b.onclick=()=>{
+ field=b.dataset.field;
+ for(const node of $('metrics').children)node.setAttribute('aria-pressed',String(node===b));
+ charts();
+};
+window.onresize=charts;
+function draw(canvas,f,n){
+ const g=canvas.getContext('2d'),padding=1.34,letters='ABCDEFGHJKLMNOPQRST';
+ const w=canvas.width,d=w/(n-1+2*padding),edge=padding*d,end=w-edge;
+ g.save();
+ const wood=g.createLinearGradient(0,0,w,w);
+ wood.addColorStop(0,'#f2d39d');wood.addColorStop(.48,'#eabe7e');wood.addColorStop(1,'#dba462');
+ g.fillStyle=wood;g.fillRect(0,0,w,w);
+ for(let i=0;i<115;i++){
+  const x=i*10.5;
+  g.beginPath();g.moveTo(x,0);
+  g.bezierCurveTo(x+13,315,x-11,735,x+1,w);
+  g.strokeStyle='rgba(121,69,19,'+(.017+.010*Math.sin(i))+')';g.lineWidth=1.5+i%6;g.stroke();
+ }
+ g.textAlign='center';g.textBaseline='middle';g.fillStyle='#68472b';
+ g.font='500 '+Math.min(33,d*.43)+'px -apple-system,sans-serif';
+ for(let i=0;i<n;i++){
+  const p=edge+i*d;
+  g.fillText(letters[i],p,.46*d);g.fillText(letters[i],p,w-.44*d);
+  g.fillText(n-i,.45*d,p);g.fillText(n-i,w-.45*d,p);
+  g.strokeStyle='#76502a';g.lineWidth=(i===0||i===n-1)?2.9:1.5;
+  g.beginPath();g.moveTo(edge,p);g.lineTo(end,p);g.moveTo(p,edge);g.lineTo(p,end);g.stroke();
+ }
+ function dot(x,y,r,fill){
+  g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=fill;g.fill();
+ }
+ function circle(x,y,r,width,stroke){
+  g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.lineWidth=width;g.strokeStyle=stroke;g.stroke();
+ }
+ const low=n===9?3:4,mid=(n+1)/2,high=n+1-low;
+ for(const r of [low,mid,high])for(const c of [low,mid,high]){
+  if(n===19||(r===mid)===(c===mid))dot(edge+(c-1)*d,edge+(r-1)*d,d*.074,'#51361e');
+ }
+ if(f)for(let i=0;i<n*n;i++){
+  const x=edge+i%n*d,y=edge+Math.floor(i/n)*d,b=f.board[i];
+  if(b!=='.'){
+   const black=b==='B';
+   const fill=g.createRadialGradient(x-.15*d,y-.2*d,.03*d,x,y,.52*d);
+   fill.addColorStop(0,black?'#585b59':'#fff');fill.addColorStop(.55,black?'#232524':'#f5f5f1');
+   fill.addColorStop(1,black?'#070809':'#b7b9b5');
+   g.shadowBlur=d*.08;g.shadowOffsetY=d*.047;g.shadowColor='#422d1961';
+   dot(x,y,d*.455,fill);g.shadowBlur=0;g.shadowOffsetY=0;g.shadowColor='transparent';
+   if(i===f.last){
+    circle(x,y,.165*d,.095*d,black?'#fff7ec':'#fce5d7');
+    circle(x,y,.165*d,.066*d,black?'#f26747':'#b7361e');
+   }
+  }
+  if(i===f.action){
+   circle(x,y,d*.325,d*.13,'#fff9e5');circle(x,y,d*.325,d*.082,'#096650');
+  }
+ }
+ g.restore();
+}
+function coordinate(i,n){
+ return i===n*n?'停一手':i<0?'—':'ABCDEFGHJKLMNOPQRST'[i%n]+(n-Math.floor(i/n));
+}
+function frameAt(frames,ply){
+ let lo=0,hi=frames.length;
+ while(lo+1<hi){
+  const mid=(lo+hi)>>1;
+  if(frames[mid].ply<=ply)lo=mid;else hi=mid;
+ }
+ return frames[lo];
+}
+function openPair(x,y,a,b){
+ stop();selectedPair=[{game:x,id:a,prefix:'left'},{game:y,id:b,prefix:'right'}];
+ put('replayTitle','同开局复盘 · GoPilot 执'+color(x.side)+' · '+openingOf(x));
+ for(const {game,id,prefix} of selectedPair){
+  put(prefix+'Name',names[id]);put(prefix+'Score',result(game)+'　'+signed(game.margin)+' 目');
+  $(prefix+'Score').className=tone(game.margin);
+ }
+ $('seek').max=Math.max(x.frames.at(-1).ply,y.frames.at(-1).ply);
+ $('viewer').showModal();renderBoards(Number($('seek').max));
+}
+function renderBoards(step){
+ const max=Number($('seek').max),ply=Math.max(0,Math.min(step,max));
+ $('seek').value=ply;
+ $('first').disabled=$('prev').disabled=ply===0;
+ $('last').disabled=$('next').disabled=ply===max;
+ put('frameLabel',ply+' / '+max+' 手');
+ for(const {game,id,prefix} of selectedPair){
+  const r=frameAt(game.frames,ply),n=groups[id].size;
+  draw($(prefix+'Board'),r,n);
+  const who=r.source==='opening'?'预设开局':r.turn===game.side?'GoPilot':'对手';
+  const end=game.finish==='limit'?'到达手数上限':'终局';
+  put(prefix+'Status','已下 '+r.ply+' 手 · '+(r.action<0?end+' · 全局 '+num(game.seconds,1,' s'):who+' 下一手 '+coordinate(r.action,n)+(r.ms>0?' · '+ms(r.ms):'')));
+ }
+}
+function stop(){if(clock!==null)clearInterval(clock);clock=null;put('auto','回放')}
+function seek(ply){stop();renderBoards(ply)}
+$('close').onclick=()=>$('viewer').close();
+$('viewer').onclose=stop;
+$('viewer').onkeydown=e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();seek(Number($('seek').value)+(e.key==='ArrowLeft'?-1:1));
+ }
+};
+$('seek').oninput=e=>seek(Number(e.target.value));
+$('first').onclick=()=>seek(0);
+$('last').onclick=()=>seek(Number($('seek').max));
+$('prev').onclick=()=>seek(Number($('seek').value)-1);
+$('next').onclick=()=>seek(Number($('seek').value)+1);
+$('auto').onclick=()=>{
+ if(clock!==null){stop();return}
+ if($('seek').value===$('seek').max)renderBoards(0);
+ put('auto','暂停');
+ clock=setInterval(()=>{
+  renderBoards(Number($('seek').value)+1);
+  if($('seek').value===$('seek').max)stop();
+ },220);
+};
+mount();
+</script>
+</body></html>

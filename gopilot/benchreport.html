@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>GoPilot · 开源围棋引擎对比</title>
+<style>
+:root{--ink:#1c302d;--muted:#687770;--line:#e1e6de;--paper:#f6f6f1;--teal:#106751;--pale:#e9f3ed;--red:#ad4934;--red-bg:#fff0e8}
+*{box-sizing:border-box}
+body{font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper);margin:0}
+.wrap{width:min(1290px,94vw);margin:auto}
+header{background:#153832;color:#fff}
+header .wrap{min-height:70px}
+.row,.brand,.inline,.tools,.key{display:flex;align-items:center;gap:10px}
+.row{justify-content:space-between}
+.brand{font-size:22px;font-weight:670;letter-spacing:-.5px}
+h1{font-size:16px;letter-spacing:.04em;font-weight:500;border-left:1px solid #507168;margin:0 0 0 7px;padding-left:18px;color:#e0eee8}
+#total{color:#bfdad0;font-size:13px}
+h2,h3,p{margin:0}
+h2{font-size:17px;font-weight:630}
+h3{font-size:14px;font-weight:600}
+small,.muted,footer{font-size:12px;color:var(--muted)}
+button,select{cursor:pointer;background:#fffefa;border:1px solid #cbd5cd;border-radius:7px;color:inherit;font:inherit;font-size:13px;padding:6px 11px;white-space:nowrap}
+button:disabled,input:disabled{opacity:.42;cursor:default}
+button:enabled:hover,select:hover{border-color:#77a697;background:var(--pale)}
+button:focus-visible,input:focus-visible,canvas:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+a{color:var(--teal);text-underline-offset:3px}
+main{padding:17px 0 26px}
+#groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:13px;margin-bottom:16px}
+.panel,.group{border:1px solid var(--line);border-radius:14px;background:#fffefa;min-width:0;box-shadow:0 2px 4px #182e2704}
+.group{padding:14px 17px;white-space:normal;text-align:left;display:flex;flex-direction:column;gap:8px}
+.group[aria-pressed=true]{border-color:#287160;box-shadow:inset 0 0 0 .7px #287160;background:#f6fbf7}
+.group .row,.group .numbers{width:100%}
+.group b{font-weight:635;font-size:16px;overflow-wrap:anywhere}
+.group .badge{white-space:nowrap;background:#eef1ed;color:#51635d;border-radius:6px;padding:3px 9px;font-size:12px}
+.group[aria-pressed=true] .badge{background:var(--teal);color:white}
+.numbers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.numbers strong{display:block;font-size:22px;font-weight:620;line-height:1.3;letter-spacing:-.45px}
+.group .budget{margin-top:auto;overflow-wrap:anywhere}
+.avgTime{display:grid;grid-template-columns:1fr 1fr;gap:10px;color:var(--muted);font-size:12px;width:100%;border-top:1px solid var(--line);padding-top:7px}
+.avgTime span{white-space:nowrap}
+.avgTime em{font-size:13px;font-weight:590;font-style:normal;color:var(--ink);margin-left:5px}
+#method{margin:-4px 2px 13px;gap:16px}
+#method a{white-space:nowrap;font-size:12px}
+#diagnosis{padding:16px 18px;margin-top:17px}
+#diagnosis .scroll{max-height:none}
+#diagnosis p{margin-top:6px}
+#diagnosis td{font-size:14px;font-weight:570}
+#diagnosis td small{display:block;font-size:11px;font-weight:400}
+#diagnosis td:last-child,#diagnosis th:last-child{border-left:1px solid #d9e2d9;background:#f0f4ee;padding-right:14px}
+#diagnosis tbody tr{cursor:default}
+#diagnosis tr.picked{background:var(--pale)}
+#diagnosis .row a{font-size:13px}
+#jumps{margin-top:11px}
+#jumpList{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:6px}
+#jumpList button{padding:4px 2px;line-height:1.4}
+#jumpList button small{display:block}
+#jumpList button.marked{border-color:var(--teal);background:var(--pale)}
+@media(max-width:520px){#jumpList{grid-template-columns:repeat(3,1fr)}#diagnosis{padding:11px}}
+
+.pos{color:var(--teal)}
+.neg{color:var(--red)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.board{padding:15px 17px 16px}
+.head{margin-bottom:12px}
+#ply{font-size:13px;font-weight:540;color:var(--teal)}
+.boardbox{display:grid;position:relative;place-items:center}
+#board{display:block;width:min(100%,57vh,555px);aspect-ratio:1;background:#e3ba80;border-radius:8px;box-shadow:0 2px 4px #48300727}
+#blank{position:absolute;background:#fffefaed;border-radius:8px;padding:7px 14px}
+#timeline{accent-color:var(--teal);display:block;width:100%;cursor:pointer;margin:15px 0 9px}
+.tools{justify-content:center;gap:6px}
+.tools button{padding:6px 10px}
+#play{color:#fff;background:var(--teal);border-color:var(--teal);min-width:61px}
+#play:hover{background:#185748}
+#speed{padding-inline:5px}
+.boardfoot{border-top:1px solid var(--line);margin-top:13px;padding-top:10px;flex-wrap:wrap;gap:4px 8px}
+.key{font-size:12px;color:var(--muted);gap:6px}
+.key i{width:10px;height:10px;border:2px solid #b74a33;border-radius:50%;display:inline-block}
+.key i.next{margin-left:5px;border-color:var(--teal)}
+.right{display:grid;gap:14px;min-width:0}
+.details,.rounds{padding:15px 17px}
+#matchTitle{overflow-wrap:anywhere;font-size:16px;line-height:1.5}
+#gameResult{padding:4px 12px;background:var(--pale);border-radius:8px;font-size:16px;white-space:nowrap;font-weight:620}
+#gameResult.neg,.result.neg{background:var(--red-bg)}
+#context{margin:5px 0 13px}
+.times{display:grid;gap:6px;margin-bottom:12px}
+.time{display:grid;grid-template-columns:minmax(70px,100px) minmax(20px,1fr) 96px;align-items:center;gap:12px;font-size:13px}
+.time strong{text-align:right;font-weight:600;white-space:nowrap}
+.bar{height:7px;background:#edf0ec;border-radius:5px}
+.bar i{display:block;height:100%;border-radius:inherit;background:#29846d}
+#otherBar{background:#9c8970}
+#point{display:flex;gap:9px;align-items:center;background:#f3f5ef;border-radius:8px;padding:10px 12px;font-size:13px;flex-wrap:wrap}
+#nextPoint{font-weight:590}
+#nextTime{margin-left:auto}
+#lastPoint{margin:7px 1px 0}
+.stone{display:inline-block;width:13px;height:13px;margin-right:6px;background:radial-gradient(circle at 31% 27%,#626966,#161b1a 70%);box-shadow:0 1px 1px #19080028;vertical-align:-2px;border-radius:100%;border:1px solid #141d1a}
+.stone.white{background:radial-gradient(circle at 31% 26%,#fff,#f2f2ef 75%);border-color:#b4bcb5}
+.scroll{overflow:auto;max-height:340px;margin-top:5px}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:13px;white-space:nowrap}
+th,td{padding:9px 8px}
+thead{position:sticky;top:0;background:#fffefa;z-index:1}
+th{font-weight:440;color:var(--muted);font-size:12px}
+td{border-top:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+td:last-child,th:last-child{padding-right:5px}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.active{background:#edf5ee}
+tbody tr.active td:first-child{box-shadow:inset 3px 0 var(--teal)}
+td button{color:var(--teal);background:none;border:0;font-size:13px;padding:0;text-decoration:underline;text-underline-offset:3px}
+.result{padding:2px 7px;border-radius:5px;display:inline-block;background:var(--pale);font-weight:540}
+td.margin{font-weight:590}
+.graph{position:relative;border-radius:5px;width:74px;background:#eef0ed;height:7px;margin-left:auto}
+.graph:after{position:absolute;content:"";width:1px;height:13px;left:50%;background:#70877e;top:-3px}
+.graph i{display:block;position:absolute;border-radius:3px;height:100%;background:#34947a}
+.graph i.neg{background:#ce7960}
+#note{margin-top:9px}
+.protocol{padding:0 3px}
+dl{margin:7px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 15px}
+dl div{font-size:12px;display:grid;grid-template-columns:75px 1fr;gap:4px}
+dd,dt{margin:0;overflow-wrap:anywhere}
+dt{color:var(--muted)}
+footer{margin:16px 0 2px;line-height:1.75}
+[hidden]{display:none!important}
+@media(min-width:1080px){
+ #groups.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .four .numbers strong{font-size:clamp(18px,1.64vw,21px)}
+}
+@media(min-width:681px) and (max-width:1079px){
+ #groups.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1120px){
+ .wrap{width:96vw}
+ .layout{gap:11px;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}
+ .details,.rounds,.board,.group{padding:12px}
+ .graph{width:54px}
+ td,th{padding:9px 6px}
+ .numbers strong{font-size:20px}
+}
+@media(max-width:930px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .right{gap:12px}
+ #board{width:min(100%,560px)}
+ #groups{grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:8px}
+ .numbers{gap:7px}
+ .numbers strong{font-size:18px}
+ .tools{gap:7px}
+ .group b{font-size:15px}
+}
+@media(max-width:680px){
+ header .wrap{min-height:58px}
+ .brand{font-size:18px;gap:6px}
+ h1{font-size:13px;padding-left:9px;margin-left:4px}
+ #total{display:none}
+ .wrap{width:94vw}
+ #groups{grid-template-columns:1fr;gap:7px;margin-bottom:10px}
+ .group{gap:4px;padding:9px 12px}
+ .numbers strong{font-size:17px;display:inline;margin-right:3px}
+ .numbers small{font-size:11px;display:block}
+ .group .budget{font-size:11px}
+ .board,.details,.rounds{padding:11px}
+ dl{grid-template-columns:1fr}
+ .tools{gap:4px}
+ .tools button,#speed{padding:6px 7px;font-size:12px}
+ #play{min-width:48px}
+ main{padding:12px 0}
+ #matchTitle{font-size:15px}
+ #gameResult{font-size:15px}
+ .time{grid-template-columns:70px 1fr 84px}
+}
+@media(max-width:385px){.tools button,#speed{padding:5px 4px}}
+@media print{header,.group,.panel{color:#191f1e;background:white}.scroll{max-height:none}.tools,#timeline{display:none}.layout{grid-template-columns:1fr 1.2fr}.wrap{width:100%}}
+#insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(398px,100%),1fr));gap:13px;margin-bottom:16px}
+#insights[hidden]{display:none}
+#insights article{padding:13px 17px}
+#insights small{display:block;margin-top:5px}
+#insights button{padding:2px 9px;font-size:12px;color:var(--teal)}
+#insights p{margin-top:5px;font-size:14px}
+#insights .row{flex-wrap:wrap}
+</style></head>
+<body>
+<header><div class="wrap row">
+ <div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#e0bf86"/><path d="M3 11h26M3 21h26M11 3v26M21 3v26" stroke="#8a6b41"/><circle cx="11" cy="11" r="6.4" fill="#1e2b28"/><circle cx="21" cy="21" r="6.4" fill="#fffefa"/></svg>GoPilot<h1>开源围棋引擎对比</h1></div>
+ <span id="total"></span>
+</div></header>
+<main class="wrap">
+ <section id="groups" aria-label="按对手选择评测组"></section>
+ <div class="row" id="method"><small id="caution"></small><a id="reviewLink" hidden href="#diagnosis">查看事后估目 ↓</a></div>
+ <section id="insights" hidden>
+  <article class="panel"><div class="row"><h3>开局落点</h3><button id="openExample">看第 30 手</button></div><p id="adjacent"></p><small id="counts"></small></article>
+  <article class="panel"><div class="row"><h3>大块棋被提</h3><span class="inline"><button id="before"></button><button id="after"></button></span></div><p id="bigloss"></p><small id="maxDetail"></small></article>
+ </section>
+ <div class="layout">
+  <section class="panel board">
+   <div class="row head"><h2 id="boardTitle">对局复盘</h2><span id="ply"></span></div>
+   <div class="boardbox"><canvas id="board" tabindex="0" width="1200" height="1200" aria-label="围棋棋谱。左右方向键逐手查看"></canvas><span id="blank" hidden>此局没有保存棋谱</span></div>
+   <input id="timeline" type="range" min="0" max="0" value="0" aria-label="复盘进度">
+   <div class="tools">
+    <button id="first">开局</button><button id="prev">上一手</button><button id="play">回放</button><button id="next">下一手</button><button id="last">终局</button>
+    <select id="speed" aria-label="自动播放速度"><option value="900">1×</option><option value="450" selected>2×</option><option value="225">4×</option><option value="112">8×</option></select>
+   </div>
+   <div class="row boardfoot"><span class="key"><i></i>上一手<i class="next"></i>下一手</span><small id="hover">移动指针查看坐标</small></div>
+   <section id="jumps" hidden><div class="row"><h3>本局事后估目</h3><small>点击跳至对应手数</small></div><div id="jumpList"></div></section>
+  </section>
+  <div class="right">
+   <section class="panel details">
+    <div class="row"><h2 id="matchTitle"></h2><strong id="gameResult"></strong></div>
+    <p id="context" class="muted"></p>
+    <div class="times">
+     <div class="time"><span>GoPilot</span><div class="bar"><i id="ourBar"></i></div><strong id="ourTime"></strong></div>
+     <div class="time"><span>对手</span><div class="bar"><i id="otherBar"></i></div><strong id="otherTime"></strong></div>
+    </div>
+    <div id="point"><span id="nextSide"></span><span id="nextPoint"></span><small id="nextTime"></small></div>
+    <div id="lastPoint" class="muted"></div>
+   </section>
+   <section class="panel rounds">
+    <div class="row"><h2>逐局结果</h2><small>点击行切换棋谱</small></div>
+    <div class="scroll">
+     <table><thead><tr><th>局次</th><th>开局组</th><th>执子</th><th>胜负</th><th>净胜目</th><th>负 ← 0 → 正</th><th>手数</th><th>用时</th><th>结束</th></tr></thead><tbody id="games"></tbody></table>
+    </div>
+    <p class="muted" id="note"></p>
+   </section>
+   <section class="protocol">
+    <div class="row"><h3>评测设置</h3><a id="link" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>对手来源 ↗</a></div>
+    <dl>
+     <div><dt>我方权重</dt><dd id="weights"></dd></div>
+     <div><dt>棋盘与贴目</dt><dd id="rules"></dd></div>
+     <div><dt>我方搜索</dt><dd id="sims"></dd></div>
+     <div><dt>基准种子</dt><dd id="seed"></dd></div>
+     <div><dt>对手版本</dt><dd id="version"></dd></div>
+     <div><dt>本局开局</dt><dd id="opening"></dd></div>
+     <div style="grid-column:1/-1"><dt>对手预算</dt><dd id="budget"></dd></div>
+    </dl>
+   </section>
+  </div>
+ </div>
+ <section id="diagnosis" hidden class="panel">
+  <div class="row"><h2>局势诊断 · 我方平均净胜目</h2><a target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" href="https://katagotraining.org/networks/">KataGo B18 来源 ↗</a></div>
+  <p>对局结束后，KataGo B18 对下列手数的局面分别做一次无搜索估目。B18 未参与对弈或落子决策。</p>
+  <div class="scroll">
+   <table><thead><tr><th>实战对手</th><th>第 30 手</th><th>第 60 手</th><th>第 100 手</th><th>第 150 手</th><th>第 200 手</th><th>第 260 手</th><th>终局计分</th></tr></thead><tbody id="estimates"></tbody></table>
+  </div>
+  <p class="muted">中途各列只统计该手数有估值的对局，数字下方是样本数。破折号表示缺少估值。终局列取该组所有已完成对局的实际计分均值。</p>
+ </section>
+ <footer>胜负与净胜目均以 GoPilot 为准。负数表示落后，正数表示领先。每手耗时按双方各自的决策记录计算，预设开局不计入。各引擎的访问次数与模拟次数口径不同。达到手数上限时按当时的盘面计分。以上结果仅适用于本次开局和搜索设置，不能据此推算等级分。</footer>
+</main>
+<script id="matches" type="application/json">__MATCH_DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const put=(id,value)=>{$(id).textContent=value};
+const groups=JSON.parse($('matches').textContent);
+const letters='ABCDEFGHJKLMNOPQRST',padding=1.34,checkpoints=[30,60,100,150,200,260];
+const num=(x,n=1,suffix='')=>Number.isFinite(x)?x.toFixed(n)+suffix:'—';
+const signed=x=>Number.isFinite(x)?(x>0?'+':'')+num(x):'—';
+const tone=x=>x<0?'neg':x>0?'pos':'';
+const mean=(rows,key)=>rows.reduce((sum,r)=>sum+r[key],0)/rows.length;
+const color=side=>side===1?'黑':'白';
+const result=g=>g.win?'胜':g.margin<0?'负':'和';
+const finish=g=>({passes:'双方停着',limit:'手数上限',no_legal:'无合法手'})[g.finish]||g.finish||'—';
+const latency=x=>num(x,x<1?2:1,' ms/手');
+function elem(tag,text='',cls=''){
+ const node=document.createElement(tag);node.textContent=text;node.className=cls;return node;
+}
+function stone(side){return elem('i','',side===1?'stone':'stone white')}
+let run=groups[0],game,position=0,timer=null;
+function coord(i){
+ const n=run.size;
+ return i===n*n?'停一手':i>=0&&i<n*n?letters[i%n]+(n-Math.floor(i/n)):'—';
+}
+function stat(label,value,cls=''){
+ const cell=elem('span');cell.append(elem('strong',value,cls),elem('small',label));return cell;
+}
+function overview(){
+ const total=groups.reduce((s,g)=>s+g.games.length,0);
+ const wins=groups.reduce((s,g)=>s+g.games.filter(e=>e.win).length,0);
+ put('total',groups.length+' 组评测　·　共 '+total+' 局　·　GoPilot '+wins+' 胜');
+ $('groups').classList.toggle('four',groups.length===4);
+ const threaded=groups.every(g=>g.budget.includes('单线程'));
+ put('caution',(threaded?'对手采用低预算单线程设置。':'')+'各组按各自的搜索预算实测，未统一每手限时，也未按算力换算预算。');
+ const cards=groups.map((item,index)=>{
+  const b=elem('button','','group'),rows=item.games,w=rows.filter(e=>e.win).length,l=rows.filter(e=>e.margin<0).length;
+  const draws=rows.length-w-l,m=mean(rows,'margin');
+  const head=elem('span','','row');
+  head.append(elem('b',item.opponent),elem('span',w+' 胜 '+l+' 负'+(draws?' '+draws+' 和':''),'badge'));
+  const info=elem('span','','numbers');
+  info.append(stat('我方胜率',num(100*w/rows.length,1,'%')),stat('平均净胜目',signed(m),tone(m)),stat('平均用时',num(mean(rows,'seconds'),1,' s')));
+  b.append(head,info,elem('small',item.budget,'budget'));
+  const timing=elem('span','','avgTime');
+  for(const [label,key] of [['我方','our_ms'],['对手','their_ms']]){
+   const col=elem('span',label);
+   const measured=Number.isFinite(item[key]);
+   const value=measured?item[key]:mean(rows.filter(e=>Number.isFinite(e[key])),key);
+   col.append(elem('em',latency(value)));
+   col.title=measured?'全组每手平均用时':'各局每手用时的平均值';
+   timing.append(col);
+  }
+  b.append(timing);
+  b.onclick=()=>selectRun(index);b.title='查看 '+item.name+' 的对局';return b;
+ });
+ $('groups').replaceChildren(...cards);
+}
+function diagnosis(){
+ if(!groups.some(g=>g.games.some(e=>Object.keys(e.review).length)))return;
+ $('diagnosis').hidden=$('reviewLink').hidden=false;
+ for(const [index,g] of groups.entries()){
+  const tr=$('estimates').insertRow();
+  const link=elem('button',g.opponent);
+  link.onclick=()=>{selectRun(index);$('boardTitle').scrollIntoView({block:'start'})};
+  tr.insertCell().append(link);
+  for(const ply of [...checkpoints,null]){
+   const values=g.games.map(e=>ply===null?e.margin:e.review[ply]).filter(Number.isFinite);
+   const avg=values.length?values.reduce((a,b)=>a+b,0)/values.length:NaN;
+   const cell=tr.insertCell();
+   cell.className=tone(avg);cell.textContent=signed(avg);
+   if(values.length)cell.append(elem('small',' '+values.length+' 局'));
+  }
+ }
+}
+function jumps(){
+ const buttons=[];
+ for(const ply of checkpoints){
+  const value=game.review[ply],idx=game.frames.findIndex(f=>f.ply===ply);
+  if(!Number.isFinite(value))continue;
+  const jump=elem('button',signed(value),tone(value));
+  jump.prepend(elem('small',ply+' 手'));
+  jump.title='第 '+ply+' 手 · B18 事后无搜索估目';
+  jump.disabled=idx<0;jump.dataset.ply=String(ply);jump.onclick=()=>seek(idx);
+  buttons.push(jump);
+ }
+ $('jumps').hidden=!buttons.length;$('jumpList').replaceChildren(...buttons);
+}
+function selectRun(index){
+ Array.from($('estimates').children).forEach((tr,i)=>tr.classList.toggle('picked',i===index));
+ run=groups[index];
+ Array.from($('groups').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ put('weights',run.checkpoint);
+ put('rules',run.size+' 路 · 白贴 '+num(run.komi)+' 目');
+ put('sims',run.sims==null?'—':run.sims+' 次模拟 / 手');
+ put('budget',run.budget);put('seed',run.seed??'—');put('version',run.version||'—');
+ $('link').hidden=!run.url;
+ if(run.url)$('link').href=run.url;else $('link').removeAttribute('href');
+ const scale=Math.max(1,...run.games.map(g=>Math.abs(g.margin)));
+ const rows=run.games.map((r,i)=>{
+  const tr=elem('tr'),btn=elem('button','#'+r.episode);
+  btn.setAttribute('aria-label','复盘第 '+r.episode+' 局');
+  tr.onclick=()=>selectGame(i);
+  tr.insertCell().append(btn);
+  tr.insertCell().textContent=r.pair??'—';
+  tr.insertCell().append(stone(r.side),document.createTextNode(color(r.side)));
+  tr.insertCell().append(elem('span',result(r),'result '+tone(r.margin)));
+  const m=tr.insertCell();m.className='margin '+tone(r.margin);m.textContent=signed(r.margin);
+  const graph=elem('div','','graph'),bar=elem('i','',tone(r.margin));
+  const width=Math.abs(r.margin)*50/scale;
+  bar.style.left=(r.margin<0?50-width:50)+'%';bar.style.width=width+'%';
+  graph.append(bar);tr.insertCell().append(graph);
+  tr.insertCell().textContent=r.steps;tr.insertCell().textContent=num(r.seconds,2,' s');
+  tr.insertCell().textContent=finish(r);
+  return tr;
+ });
+ $('games').replaceChildren(...rows);
+ const byColor=[1,-1].map(s=>{
+  const a=run.games.filter(e=>e.side===s);
+  return a.length?'执'+color(s)+' '+a.filter(e=>e.win).length+' 胜 / '+a.length+' 局':'';
+ }).filter(Boolean);
+ const limits=run.games.filter(g=>g.finish==='limit').length;
+ if(limits)byColor.push(limits+' 局达到手数上限');
+ put('note',byColor.join('　·　'));
+ selectGame(0);
+}
+function selectGame(i){
+ pause();game=run.games[i];
+ Array.from($('games').children).forEach((row,j)=>row.classList.toggle('active',i===j));
+ put('boardTitle','第 '+game.episode+' 局 · '+run.size+' 路复盘');
+ put('matchTitle','GoPilot 对阵 '+run.opponent);
+ put('gameResult',result(game)+'　'+signed(game.margin)+' 目');
+ $('gameResult').className=tone(game.margin);
+ put('context','我方执'+color(game.side)+'　·　'+game.steps+' 手　·　'+num(game.seconds,2,' s')+'　·　'+finish(game));
+ put('opening',Array.isArray(game.opening)?game.opening.join(' ')||'空盘':'—');
+ put('ourTime',latency(game.our_ms));put('otherTime',latency(game.their_ms));
+ const longest=Math.max(game.our_ms||0,game.their_ms||0,.0001);
+ $('ourBar').style.width=100*(game.our_ms||0)/longest+'%';
+ $('otherBar').style.width=100*(game.their_ms||0)/longest+'%';
+ $('timeline').max=Math.max(game.frames.length-1,0);
+ $('timeline').disabled=$('play').disabled=$('speed').disabled=game.frames.length<2;
+ jumps();show(game.frames.length-1);
+}
+function show(i){
+ const n=game.frames.length;
+ position=Math.max(0,Math.min(n-1,i));
+ const f=game.frames[position],final=f?.action===-1;
+ for(const button of $('jumpList').children)button.classList.toggle('marked',Number(button.dataset.ply)===f?.ply);
+ $('timeline').value=position;
+ $('first').disabled=$('prev').disabled=position===0;
+ $('next').disabled=$('last').disabled=position>=n-1;
+ $('blank').hidden=!!f;
+ put('ply',f?(final?'终局 · ':'')+'已下 '+f.ply+' 手':'未记录');
+ put('hover','移动指针查看坐标');
+ $('nextSide').replaceChildren();
+ if(!f||final){
+  put('nextPoint',!f?'无棋谱记录':'终局 · '+finish(game));
+  put('nextTime','黑减白 '+signed(game.score)+' 目');
+ }else{
+  const player=f.source==='opening'?'预设开局':f.turn===game.side?'GoPilot':'对手';
+  $('nextSide').append(stone(f.turn),document.createTextNode(color(f.turn)+'方'));
+  put('nextPoint','第 '+(f.ply+1)+' 手 · '+player+' · '+coord(f.action));
+  put('nextTime',f.source==='opening'||!Number.isFinite(f.ms)?'':num(f.ms,2,' ms'));
+ }
+ put('lastPoint',!f?'可从其他对局查看保存的棋谱':f.last<0?'开局，尚未落子':'上一手　'+color(-f.turn)+'方 · '+coord(f.last));
+ draw(f);
+}
+function draw(f){
+ const canvas=$('board'),g=canvas.getContext('2d'),n=run.size;
+ const w=canvas.width,d=w/(n-1+2*padding),edge=padding*d,end=w-edge;
+ g.save();
+ const wood=g.createLinearGradient(0,0,w,w);
+ wood.addColorStop(0,'#f2d39d');wood.addColorStop(.48,'#eabe7e');wood.addColorStop(1,'#dba462');
+ g.fillStyle=wood;g.fillRect(0,0,w,w);
+ for(let i=0;i<115;i++){
+  const x=i*10.5;
+  g.beginPath();g.moveTo(x,0);
+  g.bezierCurveTo(x+13,315,x-11,735,x+1,w);
+  g.strokeStyle='rgba(121,69,19,'+(.017+.010*Math.sin(i))+')';g.lineWidth=1.5+i%6;g.stroke();
+ }
+ g.textAlign='center';g.textBaseline='middle';g.fillStyle='#68472b';
+ g.font='500 '+Math.min(33,d*.43)+'px -apple-system,sans-serif';
+ for(let i=0;i<n;i++){
+  const p=edge+i*d;
+  g.fillText(letters[i],p,.46*d);g.fillText(letters[i],p,w-.44*d);
+  g.fillText(n-i,.45*d,p);g.fillText(n-i,w-.45*d,p);
+  g.strokeStyle='#76502a';g.lineWidth=(i===0||i===n-1)?2.9:1.5;
+  g.beginPath();g.moveTo(edge,p);g.lineTo(end,p);g.moveTo(p,edge);g.lineTo(p,end);g.stroke();
+ }
+ function dot(x,y,r,fill){
+  g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=fill;g.fill();
+ }
+ function circle(x,y,r,width,stroke){
+  g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.lineWidth=width;g.strokeStyle=stroke;g.stroke();
+ }
+ const low=n===9?3:4,mid=(n+1)/2,high=n+1-low;
+ for(const r of [low,mid,high])for(const c of [low,mid,high]){
+  if(n===19||(r===mid)===(c===mid))dot(edge+(c-1)*d,edge+(r-1)*d,d*.074,'#51361e');
+ }
+ if(f)for(let i=0;i<n*n;i++){
+  const x=edge+i%n*d,y=edge+Math.floor(i/n)*d,b=f.board[i];
+  if(b!=='.'){
+   const black=b==='B';
+   const fill=g.createRadialGradient(x-.15*d,y-.2*d,.03*d,x,y,.52*d);
+   fill.addColorStop(0,black?'#585b59':'#fff');fill.addColorStop(.55,black?'#232524':'#f5f5f1');
+   fill.addColorStop(1,black?'#070809':'#b7b9b5');
+   g.shadowBlur=d*.08;g.shadowOffsetY=d*.047;g.shadowColor='#422d1961';
+   dot(x,y,d*.455,fill);g.shadowBlur=0;g.shadowOffsetY=0;g.shadowColor='transparent';
+   if(i===f.last){
+    circle(x,y,.165*d,.095*d,black?'#fff7ec':'#fce5d7');
+    circle(x,y,.165*d,.066*d,black?'#f26747':'#b7361e');
+   }
+  }
+  if(i===f.action){
+   circle(x,y,d*.325,d*.13,'#fff9e5');circle(x,y,d*.325,d*.082,'#096650');
+  }
+ }
+ g.restore();
+}
+function pause(){if(timer!==null)clearInterval(timer);timer=null;put('play','回放')}
+function seek(i){pause();show(i)}
+function play(){
+ if(game.frames.length<2)return;
+ if(position===game.frames.length-1)show(0);
+ put('play','暂停');
+ timer=setInterval(()=>{show(position+1);if(position>=game.frames.length-1)pause()},Number($('speed').value));
+}
+$('timeline').oninput=e=>seek(Number(e.target.value));
+$('prev').onclick=()=>seek(position-1);$('next').onclick=()=>seek(position+1);
+$('first').onclick=()=>seek(0);$('last').onclick=()=>seek(game.frames.length-1);
+$('play').onclick=()=>timer===null?play():pause();
+$('speed').onchange=()=>{if(timer!==null){pause();play()}};
+$('board').onkeydown=e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(position+(e.key==='ArrowLeft'?-1:1))}
+};
+$('board').onpointermove=e=>{
+ const d=$('board').clientWidth/(run.size-1+2*padding),c=Math.round(e.offsetX/d-padding),r=Math.round(e.offsetY/d-padding);
+ if(r<0||r>=run.size||c<0||c>=run.size){put('hover','移动指针查看坐标');return}
+ const i=r*run.size+c,v=game.frames[position]?.board[i];
+ put('hover',coord(i)+' · '+({B:'黑子',W:'白子','.':'空点'}[v]||'未记录'));
+};
+$('board').onpointerleave=()=>put('hover','移动指针查看坐标');
+function explain(){
+ const attached=[0,0],placements=[0,0];
+ let large=0,complete=0,biggest=null,opening=null;
+ for(const [r,group] of groups.entries()){
+  const n=group.size;
+  for(const [j,match] of group.games.entries()){
+   const fs=match.frames;
+   if(fs.length!==match.steps+1)continue;
+   complete++;
+   let lost=0;
+   for(let i=0;i<fs.length-1;i++){
+    const f=fs[i],a=f.action;
+    if(a<0||a>=n*n||f.source==='opening')continue;
+    const side=f.turn===match.side?0:1;
+    if(i<30){
+     const v=f.turn===1?'B':'W';
+     placements[side]++;
+     const near=[a-n,a+n];
+     if(a%n>0)near.push(a-1);
+     if(a%n<n-1)near.push(a+1);
+     if(near.some(k=>f.board[k]===v))attached[side]++;
+     if(!opening&&i===29)opening={r,j,i:30};
+    }
+    if(side===1){
+     const ourStone=match.side===1?'B':'W',after=fs[i+1].board;
+     let count=0;
+     for(let k=0;k<n*n;k++)if(f.board[k]===ourStone&&after[k]==='.')count++;
+     lost=Math.max(lost,count);
+     if(count&&(!biggest||count>biggest.count))biggest={r,j,i,count,ply:i+1,episode:match.episode,opp:group.opponent};
+    }
+   }
+   if(lost>=10)large++;
+  }
+ }
+ if(!complete||!placements[0]||!placements[1])return;
+ $('insights').hidden=false;
+ const ratio=k=>num(attached[k]*100/placements[k],1,'%');
+ put('adjacent','前 30 手，GoPilot 落在己方棋子上下左右相邻点的比例为 '+ratio(0)+'，对手为 '+ratio(1)+'。');
+ put('counts','排除预设开局和停着，分别为 '+attached[0]+' / '+placements[0]+' 手和 '+attached[1]+' / '+placements[1]+' 手。');
+ const go=({r,j,i})=>{selectRun(r);selectGame(j);seek(i);$('boardTitle').scrollIntoView({block:'start'})};
+ if(opening)$('openExample').onclick=()=>go(opening);else $('openExample').hidden=true;
+ put('bigloss',complete+' 局中有 '+large+' 局，GoPilot 曾在一手内被提走至少 10 子。');
+ if(biggest){
+  put('maxDetail',biggest.opp+' 第 '+biggest.episode+' 局第 '+biggest.ply+' 手一次提走 '+biggest.count+' 子。');
+  put('before','看被提前的局面');put('after','看被提后');
+  $('before').onclick=()=>go(biggest);$('after').onclick=()=>go({...biggest,i:biggest.i+1});
+ }else $('before').hidden=$('after').hidden=true;
+}
+overview();diagnosis();selectRun(0);explain();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+.ruff_cache/
+.DS_Store
+assets/*.safetensors
+*.tmp
+external/local/
+*.log
+*.part
+*.pyc
+*.safetensors
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.zip
+.pytest_cache/
+.idea/
+.vscode/
+/calibration/
+# Only curated fixtures and recorded experiments are explicitly added.
+/runs/
+
+/tools/replay/*.mp4
+/tools/replay/*.wav
+/tools/replay/preview-*.png
