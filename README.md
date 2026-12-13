@@ -2,7 +2,7 @@
 
 在 Apple Silicon 上训练和评测围棋策略，支持 9、13、19 路。桌面模式通过 CLIP 和窗口截图识别棋盘，再用鼠标落子。引擎模式通过 GTP 交换公开着法，用于批量训练和对战，全程不操作桌面。
 
-[演示视频 · 16.5 秒](media/gopilot-vs-katago-b6.mp4) · [这盘棋的 SGF](runs/challenge-rl/game-03.sgf) · [19 路训练说明](19路训练.md) · [160 局对照复盘](reports/training-19.html)
+[演示视频 · 16.5 秒](media/gopilot-vs-katago-b6.mp4) · [这盘棋的 SGF](runs/challenge-rl/game-03.sgf) · [19 路训练说明](19路训练.md) · [160 局对照复盘](reports/training-19.html) · [模型来源与引用](MODEL_SOURCES.md)
 
 [![GoPilot 对战 KataGo B6，第 259 手黑棋提 12 子](media/game-03.png)](media/gopilot-vs-katago-b6.mp4)
 
@@ -20,6 +20,12 @@
 | 自弈强化 | 16/20 | 13/20 |
 
 每个对手采用相同的 10 组开局，交换黑白，按面积计分，黑贴 7.5 目。原版每手搜索 32 次，新版三个阶段均为单次前向。PPO 后对 B6 多赢 4 局，对 #57 少赢 3 局，尚不足以断定综合棋力稳定提升。完整记录保留在 `runs/`。另见[第一轮开源对战](开源对比.md)。
+
+## 模型来源与致谢
+
+桌面识别使用 [OpenAI CLIP ViT-B/32](https://github.com/openai/CLIP)。19 路新版使用 [Leela Zero #116](https://zero.sjeng.org/index.html) 作为冻结基座，#57 和 #75 用于对战。[KataGo](https://katagotraining.org/networks/) B10 提供蒸馏标签，也参与首轮对战。B6 是演示和评测对手，B18 仅用于赛后估目。
+
+[七套权重的版本、校验值与许可说明](MODEL_SOURCES.md) · [可导入的 BibTeX 引用](references.bib)
 
 ## 快速开始
 
