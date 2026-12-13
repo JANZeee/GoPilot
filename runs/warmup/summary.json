@@ -1,0 +1,1 @@
+{"mode": "train", "games": 320, "wins": 113, "rate": 0.353125, "seconds": 13.639767667002161, "updates": 550, "stage": "imitation", "samples": 28943, "device": "mps", "seed": 13}

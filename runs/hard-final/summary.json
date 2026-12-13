@@ -1,0 +1,1 @@
+{"mode": "play", "games": 8, "wins": 8, "rate": 1.0, "seconds": 120.91462412501278, "updates": 1222, "size": 9, "learning": false, "checkpoint": "policy.pt", "sims": 48, "mix": 0.32, "seed": 38, "difficulty": "Hard", "vision": "mps", "policy": "cpu", "median_ms": 25.62374999979511, "p95_ms": 26.975887300795875}

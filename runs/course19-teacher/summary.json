@@ -1,0 +1,7 @@
+{
+  "games": 96,
+  "target": 96,
+  "workers": 3,
+  "samples": 30984,
+  "truncated": 0
+}

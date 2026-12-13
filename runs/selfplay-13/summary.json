@@ -1,0 +1,1 @@
+{"mode": "train", "games": 48, "wins": 15, "rate": 0.3125, "seconds": 33.30494916699536, "size": 13, "rounds": 3, "updates": 1342, "start_updates": 1222, "stage": "selfplay", "sims": 8, "parallel": 16, "steps_per_round": 40, "lr": 0.00025, "mix": 0.32, "device": "mps", "weight_delta": 0.9941424337513577, "checkpoint": "policy.pt", "games_total": 624}

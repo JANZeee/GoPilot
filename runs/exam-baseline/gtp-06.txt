@@ -1,0 +1,1230 @@
+> name
+= Leela Zero
+
+> version
+= 0.17
+
+> boardsize 19
+= 
+
+> clear_board
+= 
+
+> komi 7.5
+= 
+
+> play b Q16
+= 
+
+> play w D4
+= 
+
+> play b C16
+= 
+
+> play w Q4
+= 
+
+> play b E17
+= 
+
+> play w R14
+= 
+
+> genmove b
+= O16
+
+> play w R15
+= 
+
+> genmove b
+= R16
+
+> play w Q15
+= 
+
+> genmove b
+= P15
+
+> play w Q14
+= 
+
+> genmove b
+= R3
+
+> play w Q3
+= 
+
+> genmove b
+= R4
+
+> play w P14
+= 
+
+> genmove b
+= Q5
+
+> play w P4
+= 
+
+> genmove b
+= P5
+
+> play w O4
+= 
+
+> genmove b
+= O5
+
+> play w N4
+= 
+
+> genmove b
+= R9
+
+> play w N5
+= 
+
+> genmove b
+= R11
+
+> play w O14
+= 
+
+> genmove b
+= M16
+
+> play w O15
+= 
+
+> genmove b
+= P16
+
+> play w N6
+= 
+
+> genmove b
+= M14
+
+> play w O6
+= 
+
+> genmove b
+= Q7
+
+> play w P6
+= 
+
+> genmove b
+= Q6
+
+> play w P7
+= 
+
+> genmove b
+= C3
+
+> play w D3
+= 
+
+> genmove b
+= C4
+
+> play w D5
+= 
+
+> genmove b
+= C5
+
+> play w D6
+= 
+
+> genmove b
+= C6
+
+> play w D7
+= 
+
+> genmove b
+= C7
+
+> play w D8
+= 
+
+> genmove b
+= J3
+
+> play w C8
+= 
+
+> genmove b
+= L3
+
+> play w N14
+= 
+
+> genmove b
+= M13
+
+> play w N13
+= 
+
+> genmove b
+= M12
+
+> play w N12
+= 
+
+> genmove b
+= M11
+
+> play w N11
+= 
+
+> genmove b
+= M10
+
+> play w N10
+= 
+
+> genmove b
+= M9
+
+> play w N9
+= 
+
+> genmove b
+= D12
+
+> play w N15
+= 
+
+> genmove b
+= N16
+
+> play w M15
+= 
+
+> genmove b
+= L15
+
+> play w N8
+= 
+
+> genmove b
+= G3
+
+> play w M8
+= 
+
+> genmove b
+= L8
+
+> play w M7
+= 
+
+> genmove b
+= C10
+
+> play w C9
+= 
+
+> genmove b
+= D10
+
+> play w D9
+= 
+
+> genmove b
+= F10
+
+> play w L7
+= 
+
+> genmove b
+= K8
+
+> play w K7
+= 
+
+> genmove b
+= J8
+
+> play w J7
+= 
+
+> genmove b
+= G8
+
+> play w H7
+= 
+
+> genmove b
+= G7
+
+> play w H8
+= 
+
+> genmove b
+= H9
+
+> play w H6
+= 
+
+> genmove b
+= F5
+
+> play w G6
+= 
+
+> genmove b
+= F6
+
+> play w G5
+= 
+
+> genmove b
+= F4
+
+> play w E4
+= 
+
+> genmove b
+= C2
+
+> play w E5
+= 
+
+> genmove b
+= E2
+
+> play w E3
+= 
+
+> genmove b
+= F3
+
+> play w E6
+= 
+
+> genmove b
+= F7
+
+> play w E7
+= 
+
+> genmove b
+= E9
+
+> play w E8
+= 
+
+> genmove b
+= B10
+
+> play w B9
+= 
+
+> genmove b
+= B7
+
+> play w B8
+= 
+
+> genmove b
+= N2
+
+> play w N3
+= 
+
+> genmove b
+= M2
+
+> play w M3
+= 
+
+> genmove b
+= L4
+
+> play w M4
+= 
+
+> genmove b
+= G17
+
+> play w F8
+= 
+
+> genmove b
+= G9
+
+> play w D2
+= 
+
+> genmove b
+= D1
+
+> play w P8
+= 
+
+> genmove b
+= Q8
+
+> play w P9
+= 
+
+> genmove b
+= Q10
+
+> play w P10
+= 
+
+> genmove b
+= Q12
+
+> play w Q9
+= 
+
+> genmove b
+= R8
+
+> play w Q13
+= 
+
+> genmove b
+= S13
+
+> play w R13
+= 
+
+> genmove b
+= S12
+
+> play w R12
+= 
+
+> genmove b
+= Q11
+
+> play w P11
+= 
+
+> genmove b
+= P12
+
+> play w P13
+= 
+
+> genmove b
+= O12
+
+> play w O11
+= 
+
+> genmove b
+= S15
+
+> play w S14
+= 
+
+> genmove b
+= T14
+
+> play w O3
+= 
+
+> genmove b
+= R2
+
+> play w Q2
+= 
+
+> genmove b
+= Q1
+
+> play w O2
+= 
+
+> genmove b
+= O1
+
+> play w P2
+= 
+
+> genmove b
+= P1
+
+> play w O13
+= 
+
+> genmove b
+= L5
+
+> play w M5
+= 
+
+> genmove b
+= J5
+
+> play w H5
+= 
+
+> genmove b
+= H4
+
+> play w K6
+= 
+
+> genmove b
+= K5
+
+> play w L6
+= 
+
+> genmove b
+= G4
+
+> play w J6
+= 
+
+> genmove b
+= A10
+
+> play w R17
+= 
+
+> genmove b
+= S17
+
+> play w Q17
+= 
+
+> genmove b
+= S18
+
+> play w P17
+= 
+
+> genmove b
+= N18
+
+> play w O17
+= 
+
+> genmove b
+= N17
+
+> play w O18
+= 
+
+> genmove b
+= A9
+
+> play w R18
+= 
+
+> genmove b
+= S16
+
+> play w L17
+= 
+
+> genmove b
+= L16
+
+> play w K17
+= 
+
+> genmove b
+= J18
+
+> play w J17
+= 
+
+> genmove b
+= H17
+
+> play w J16
+= 
+
+> genmove b
+= J15
+
+> play w K16
+= 
+
+> genmove b
+= K15
+
+> play w H16
+= 
+
+> genmove b
+= G16
+
+> play w H15
+= 
+
+> genmove b
+= H14
+
+> play w G15
+= 
+
+> genmove b
+= F15
+
+> play w G14
+= 
+
+> genmove b
+= G13
+
+> play w F14
+= 
+
+> genmove b
+= E14
+
+> play w F13
+= 
+
+> genmove b
+= F12
+
+> play w E13
+= 
+
+> genmove b
+= D13
+
+> play w E12
+= 
+
+> genmove b
+= E11
+
+> play w K18
+= 
+
+> genmove b
+= H18
+
+> play w M17
+= 
+
+> genmove b
+= M18
+
+> play w L18
+= 
+
+> genmove b
+= L19
+
+> play w G11
+= 
+
+> genmove b
+= K19
+
+> play w G10
+= 
+
+> genmove b
+= F9
+
+> play w H10
+= 
+
+> genmove b
+= A8
+
+> play w J10
+= 
+
+> genmove b
+= J9
+
+> play w K10
+= 
+
+> genmove b
+= L9
+
+> play w L10
+= 
+
+> genmove b
+= R1
+
+> play w L11
+= 
+
+> genmove b
+= K12
+
+> play w L12
+= 
+
+> genmove b
+= L13
+
+> play w G12
+= 
+
+> genmove b
+= H12
+
+> play w H11
+= 
+
+> genmove b
+= J12
+
+> play w J11
+= 
+
+> genmove b
+= K11
+
+> play w L17
+= 
+
+> genmove b
+= K9
+
+> play w K17
+= 
+
+> genmove b
+= F11
+
+> play w J17
+= 
+
+> genmove b
+= G11
+
+> play w J16
+= 
+
+> genmove b
+= H16
+
+> play w K16
+= 
+
+> genmove b
+= L2
+
+> play w L18
+= 
+
+> genmove b
+= K18
+
+> play w K14
+= 
+
+> genmove b
+= L14
+
+> play w J14
+= 
+
+> genmove b
+= H15
+
+> play w J13
+= 
+
+> genmove b
+= H13
+
+> play w H10
+= 
+
+> genmove b
+= K13
+
+> play w J10
+= 
+
+> genmove b
+= K10
+
+> play w J11
+= 
+
+> genmove b
+= H11
+
+> play w R6
+= 
+
+> genmove b
+= R5
+
+> play w R7
+= 
+
+> genmove b
+= G10
+
+> play w S7
+= 
+
+> genmove b
+= S8
+
+> play w S6
+= 
+
+> genmove b
+= S5
+
+> play w S10
+= 
+
+> genmove b
+= R10
+
+> play w S11
+= 
+
+> genmove b
+= T13
+
+> play w S9
+= 
+
+> genmove b
+= T15
+
+> play w D8
+= 
+
+> genmove b
+= C8
+
+> play w D7
+= 
+
+> genmove b
+= D9
+
+> play w D6
+= 
+
+> genmove b
+= D5
+
+> play w E6
+= 
+
+> genmove b
+= E5
+
+> play w E8
+= 
+
+> genmove b
+= E7
+
+> play w C11
+= 
+
+> genmove b
+= F8
+
+> play w C12
+= 
+
+> genmove b
+= B13
+
+> play w C13
+= 
+
+> genmove b
+= C14
+
+> play w B12
+= 
+
+> genmove b
+= B14
+
+> play w B11
+= 
+
+> genmove b
+= D11
+
+> play w D3
+= 
+
+> genmove b
+= A12
+
+> play w E3
+= 
+
+> genmove b
+= A11
+
+> play w E4
+= 
+
+> genmove b
+= D2
+
+> play w G2
+= 
+
+> genmove b
+= F2
+
+> play w H2
+= 
+
+> genmove b
+= J2
+
+> play w H3
+= 
+
+> genmove b
+= J4
+
+> play w C12
+= 
+
+> genmove b
+= N1
+
+> play w C11
+= 
+
+> genmove b
+= H1
+
+> play w C17
+= 
+
+> genmove b
+= B17
+
+> play w D17
+= 
+
+> genmove b
+= B18
+
+> play w D16
+= 
+
+> genmove b
+= D15
+
+> play w E16
+= 
+
+> genmove b
+= E18
+
+> play w D18
+= 
+
+> genmove b
+= G1
+
+> play w F16
+= 
+
+> genmove b
+= F17
+
+> play w C18
+= 
+
+> genmove b
+= E15
+
+> play w B15
+= 
+
+> genmove b
+= B16
+
+> play w C15
+= 
+
+> genmove b
+= A15
+
+> play w T11
+= 
+
+> genmove b
+= T9
+
+> play w B2
+= 
+
+> genmove b
+= B3
+
+> play w S2
+= 
+
+> genmove b
+= S3
+
+> play w S1
+= 
+
+> genmove b
+= D4
+
+> play w B5
+= 
+
+> genmove b
+= B4
+
+> play w A5
+= 
+
+> genmove b
+= A4
+
+> play w A2
+= 
+
+> genmove b
+= B1
+
+> play w B11
+= 
+
+> genmove b
+= B12
+
+> play w A6
+= 
+
+> genmove b
+= C13
+
+> play w T7
+= 
+
+> genmove b
+= T8
+
+> play w C11
+= 
+
+> genmove b
+= T6
+
+> play w S7
+= 
+
+> genmove b
+= D19
+
+> play w S6
+= 
+
+> genmove b
+= C19
+
+> play w D17
+= 
+
+> genmove b
+= T10
+
+> play w D16
+= 
+
+> genmove b
+= T12
+
+> play w E16
+= 
+
+> genmove b
+= F16
+
+> play w D18
+= 
+
+> genmove b
+= C18
+
+> play w R7
+= 
+
+> genmove b
+= C17
+
+> play w D17
+= 
+
+> genmove b
+= D16
+
+> play w R6
+= 
+
+> genmove b
+= T7
+
+> play w T2
+= 
+
+> genmove b
+= T3
+
+> play w D7
+= 
+
+> genmove b
+= T1
+
+> play w D6
+= 
+
+> genmove b
+= D8
+
+> play w B6
+= 
+
+> genmove b
+= A7
+
+> play w O19
+= 
+
+> genmove b
+= R19
+
+> play w N19
+= 
+
+> genmove b
+= M19
+
+> play w Q18
+= 
+
+> genmove b
+= S19
+
+> play w Q19
+= 
+
+> genmove b
+= P18
+
+> play w P19
+= 
+
+> genmove b
+= P18
+
+> play w Q18
+= 
+
+> genmove b
+= pass
+
+> play w Q17
+= 
+
+> genmove b
+= pass
+
+> play w P17
+= 
+
+> genmove b
+= O17
+
+> play w R18
+= 
+
+> genmove b
+= Q19
+
+> play w O19
+= 
+
+> genmove b
+= O18
+
+> play w J10
+= 
+
+> genmove b
+= pass
+
+> play w J14
+= 
+
+> genmove b
+= pass
+
+> play w F14
+= 
+
+> genmove b
+= pass
+
+> play w F13
+= 
+
+> genmove b
+= E13
+
+> play w F19
+= 
+
+> genmove b
+= G14
+
+> play w F18
+= 
+
+> genmove b
+= G19
+
+> play w E3
+= 
+
+> genmove b
+= G18
+
+> play w R6
+= 
+
+> genmove b
+= E19
+
+> play w R7
+= 
+
+> genmove b
+= pass
+
+> play w pass
+= 
+
+> quit
+= 
+

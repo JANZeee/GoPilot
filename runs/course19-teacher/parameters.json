@@ -1,0 +1,36 @@
+{
+  "seed": 519000,
+  "per_game_seed": "seed+1-based game number",
+  "start": "empty board",
+  "command": "kata-raw-nn 0",
+  "board": 19,
+  "komi": 7.5,
+  "policy": "A19..T19,A18..T18,...,A1..T1,pass (GTP omits I)",
+  "value": "(whiteWin-whiteLoss)*(-turn)",
+  "lead": "whiteLead*(-turn)",
+  "temperature": [
+    [
+      80,
+      1.0
+    ],
+    [
+      180,
+      0.68
+    ],
+    [
+      260,
+      0.34
+    ],
+    [
+      722,
+      0.18
+    ]
+  ],
+  "max_ply": 722,
+  "model": "external/local/kata/b10.txt.gz",
+  "model_sha256": "3d8a24697ba25fe4da39af4c2b6bd405907b0ad8295322f5a550fa2d8fe4a2f4",
+  "executable_sha256": "49c23d5553a337eeaacb9d1f345bf617f005f63fd5949cb0a5436c2781f88f56",
+  "config_sha256": "a22243d4cf0a5893a2975d13baaa1a1b1330c634a6af853cc91ec47d80d41578",
+  "numpy": "2.5.5",
+  "threads_per_worker": 1
+}
